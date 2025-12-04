@@ -1,21 +1,12 @@
 name: tests
 
-on:
-  push:
-    branches:
-      - main
-      - develop
-      - '*.x'
-  pull_request:
-  schedule:
-    - cron: '0 0 * * *'
-
+on: push
 permissions:
   contents: read
 
 jobs:
   tests:
-    runs-on: ubuntu-22.04
+    runs-on: puzl-ubuntu-22.04
 
     strategy:
       fail-fast: true
@@ -45,7 +36,7 @@ jobs:
 
       - name: Install dependencies
         run: |
-           composer update --prefer-dist --no-interaction --no-progress --with=laravel/framework=^${{ matrix.laravel }}
+          composer update --prefer-dist --no-interaction --no-progress --with=laravel/framework=^${{ matrix.laravel }}
 
       - name: Execute tests
         run: vendor/bin/pest
